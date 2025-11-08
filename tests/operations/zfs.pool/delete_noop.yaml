@@ -1,0 +1,10 @@
+args:
+  - tank
+kwargs:
+  present: false
+facts:
+  zfs.ZfsPools: 
+    dozer:
+      vdev: raidz2 ada1 ada2
+commands: []
+noop_description: tank is already absent

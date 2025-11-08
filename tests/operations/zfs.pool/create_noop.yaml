@@ -1,0 +1,11 @@
+args:
+  - tank
+kwargs:
+  present: true
+  vdev: mirror ada1 ada1
+facts:
+  zfs.ZfsPools:
+     tank:
+        vdev: mirror ada1 ada2
+commands: []
+noop_description: tank is already present

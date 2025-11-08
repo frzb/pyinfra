@@ -1,0 +1,11 @@
+args:
+  - tank
+kwargs:
+  present: true
+  vdev: mirror ada1 ada2
+facts:
+  zfs.ZfsPools: {}
+commands:
+  - zpool create tank mirror ada1 ada2 
+
+

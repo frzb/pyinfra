@@ -1,0 +1,11 @@
+args:
+  - tank
+kwargs:
+  present: false
+  force_destroy: true
+facts:
+  zfs.ZfsPools:
+    tank:
+      vdev: mirror ada1 ada2
+commands:
+  - zpool destroy -f tank
