@@ -4,8 +4,33 @@ Manage ZFS filesystems.
 
 from pyinfra import host
 from pyinfra.api import operation
-from pyinfra.facts.zfs import ZfsDatasets, ZfsSnapshots
+from pyinfra.facts.zfs import ZfsDatasets, ZfsSnapshots, ZfsPools
 
+@operation()
+def pool(
+        pool_name,
+        present=True,
+        vdev=[],
+        force_destroy=False,
+    properties={},
+    **extra_props,
+    ):
+    
+    noop_msg = "{0} is already {1}".format(pool_name, "present" if present else "absent")
+
+    properties.update(extra_props)
+
+    pools = host.get_fact(ZfsPools)
+    print(pools)
+
+    existing_pool = pools.get(pool_name)
+
+    if present and not existing_pool:
+        yield f"zpool create {pool_name} {' ' if vdev is None else vdev}"
+    elif not present and existing_pool: 
+        yield f"zpool destroy {'-f ' if force_destroy else ''}{pool_name}"
+    else:
+        host.noop(noop_msg)
 
 @operation()
 def dataset(
