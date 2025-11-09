@@ -23,7 +23,7 @@ def pool(
     pools = host.get_fact(ZfsPools)
     print(pools)
 
-    existing_pool = pools.get(pool_name)
+    existing_pool = (pools or {}).get(pool_name)
 
     if present and not existing_pool:
         yield f"zpool create {pool_name} {' ' if vdev is None else vdev}"
